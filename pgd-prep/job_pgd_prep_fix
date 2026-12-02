@@ -4,6 +4,7 @@
 #    PGD and restart with the python tools of toolbox/tool:
 #      FIX_ENCODING=1  fix_sfx_fa_encoding.py (v8 files -> v9 encoding, BUG=0)
 #      FILL_RESTART=1  fill_sfx_patch.py (fill the empty patches of the source restart)
+#      RENAME_GARDEN=1 rename_sfx_garden.py (add X001GD_* records from SFX.GD_*, needed by PREP TEB garden)
 #    PGD and PREP are NOT run with MPI (the PREP build is not MPI: N tasks = N independent PREPs).
 #
 #    Syntaxe : sbatch $0 [options] Config_filename
@@ -91,6 +92,7 @@ FILL_ARGS=${FILL_ARGS:---fill 6:4 --fill 3:2 --fill 9:8 --fill 11:10 --vertical 
 # FIX_ENCODING=1 first converts FA_PGDFILE and FA_INITFILE (SURFEX v8 files) with tool/fix_sfx_fa_encoding.py
 # (needed when they were not fixed beforehand); the original files are never modified.
 FIX_ENCODING=${FIX_ENCODING:-0}
+RENAME_GARDEN=${RENAME_GARDEN:-0}
 PYTHON=${PYTHON:-$HOME/miniforge3/bin/python3}
 
 #=== Output directory
@@ -268,6 +270,11 @@ if [[ $FILL_RESTART -ne 0 ]] ; then
    $PYTHON $TOOLBOX_DIR/tool/fill_sfx_patch.py $INIT_SRC restart_sfx_filled.fa $FILL_ARGS || exit 1
    [[ $INIT_SRC == restart_sfx_fixed.fa ]] && rm -f restart_sfx_fixed.fa
    INIT_SRC=restart_sfx_filled.fa
+fi
+if [[ $RENAME_GARDEN -ne 0 ]] ; then
+   $PYTHON $TOOLBOX_DIR/tool/rename_sfx_garden.py $INIT_SRC restart_sfx_gd.fa || exit 1
+   [[ $INIT_SRC == restart_sfx_fixed.fa || $INIT_SRC == restart_sfx_filled.fa ]] && rm -f $INIT_SRC
+   INIT_SRC=restart_sfx_gd.fa
 fi
 ln -s $PGD_SRC restart_sfx_pgd.fa
 ln -s $INIT_SRC restart_sfx.fa

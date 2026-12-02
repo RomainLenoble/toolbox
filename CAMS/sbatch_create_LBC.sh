@@ -4,6 +4,7 @@
 #SBATCH --time=15:00:00
 #SBATCH --cpus-per-task=32
 #SBATCH -p shared
+#SBATCH --mem=240Gb
 
 # Same environment as ERA5_interpole_to_arome/sbatch_interpole_multiproc.sh
 source /home/gmgec/mrgo/lenobler/SAVE/code/GL/config/setenv.belenos
@@ -31,4 +32,5 @@ python3 $TOOLBOX/CAMS/create_LBC.py \
     --ERA5 $ERA5 \
     --CAMS $CAMS \
     --output $OUTPUT \
-    --config $CONFIG
+    --config $CONFIG \
+    ${SKIP_EXISTING:+--skip_existing}

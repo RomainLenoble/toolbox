@@ -65,6 +65,7 @@ DEFAULTS = {
         "merge_output_prefix": "{geom}_ERA5_CAMS_",
     },
     "runtime": {
+        "nproc_cams_interp": 12,
         "nproc_time_interp": 10,
         "max_workers_merge": 16,
         "match_tolerance_hours": 1,

@@ -31,6 +31,9 @@ def main():
                         help='aerosol properties, default: no conversion, see lima_utils to choose specific')
     parser.add_argument('--output', type=str, required=True,
                         help='Path to the output folder.')
+    parser.add_argument('--skip_existing', action='store_true',
+                        help='Do not redo the CAMS interpolation (step 1) for output files that already exist. '
+                             'Only use when the existing files are known to be complete.')
     parser.add_argument('--config', type=str, required=True,
                         help='Path to the YAML config file (domain/paths/naming/runtime parameters). '
                              'See config/ALPX3.yaml for a documented example.')
@@ -59,6 +62,8 @@ def main():
     # ---------------------------------------------------
     interpole_exe = os.path.join(scripts_dir, "interpole_current_folder.py")
     mode_opt = f"--mode {args.mode} " if args.mode else ""
+    if args.skip_existing:
+        mode_opt += "--skip_existing "
     run_in_env(
         f"{interpole_exe} --input_folder {folder_CAMS} --output_folder {folder_temp} "
         f"{mode_opt}--config {config_path}",

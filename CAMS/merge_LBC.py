@@ -94,7 +94,27 @@ def main():
 
     list_date_CAMS = np.array(list_date_CAMS)
 
+    if len(list_date_CAMS) == 0:
+        sys.exit(f"ERROR: no file starting with '{CAMS_prefix}' found in {folder_CAMS}")
+
     filenames = sorted(f for f in os.listdir(folder_LBC_ERA5) if f.startswith(AROME_prefix))
+    if not filenames:
+        sys.exit(f"ERROR: no file starting with '{AROME_prefix}' found in {folder_LBC_ERA5}; "
+                 f"check naming.era5_prefix in the config.")
+
+    # ERA5 dates outside the CAMS period cannot be merged: leave them out
+    # (they are not an error), but any gap inside the period is reported.
+    date_min, date_max = list_date_CAMS.min(), list_date_CAMS.max()
+    in_period = []
+    for f in filenames:
+        m = pattern_CAMS.search(f)
+        if m and date_min <= datetime.strptime(m.group(1), "%Y%m%d.%H00") <= date_max:
+            in_period.append(f)
+    print(f"{len(in_period)} ERA5 file(s) inside the CAMS period {date_min} -> {date_max}, "
+          f"{len(filenames) - len(in_period)} outside (not merged)", flush=True)
+    filenames = in_period
+    if not filenames:
+        sys.exit("ERROR: no ERA5 file falls inside the CAMS period.")
 
     n_failed = 0
     with ProcessPoolExecutor(max_workers=max_workers) as executor:
