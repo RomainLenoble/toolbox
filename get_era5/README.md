@@ -1,0 +1,44 @@
+# get_era5
+
+Retrieve ERA5 model-level analyses from MARS on the ECMWF Atos HPC and split
+them into hourly GRIB files.
+
+## Script
+
+`era5_parallel.sh` — SLURM job (`sbatch era5_parallel.sh`).
+
+- One MARS request per day (24 hours), run in parallel with `xargs -P`.
+  Number of workers: `NWORKERS` env var > `--cpus-per-task` > 4.
+- The daily GRIB is split with `grib_copy` into `era5_YYYYMMDD_HH.grib`.
+- Days whose 24 hourly files already exist are skipped, so resubmitting the
+  job only retries what is missing.
+- `KEEP_DAILY=1` keeps the daily GRIB file (default: deleted after splitting).
+- Per-day MARS logs: `${OUTDIR}/logs/mars_YYYYMMDD.log`.
+
+Settings to edit at the top of the script: `START_DATE`, `END_DATE`, `OUTDIR`.
+
+## MARS request
+
+- class=ea, dataset=era5, stream=oper, type=an, levtype=ml, levels 1–137
+- params: `129/130/131/132/133/138/152` (z, t, u, v, q, vo, lnsp)
+- area `8.5/-10.3/-8.2/10.5`, rotation `-43.8/4.8`, grid 0.2/0.2
+
+## Known pitfall (fixed)
+
+The request used to include `156/235/172` (gh, skt, lsm). These do not exist
+on model levels, so MARS failed every day after ~1h22 with:
+
+```
+Visiting database marser : expected 26352, got 16488
+Last error is -43 ... Request failed
+```
+
+(26352 − 16488 = 24 h × 3 params × 137 levels.) The job then ran into its
+20h time limit without producing any data. If `skt`/`lsm` are needed, retrieve
+them in a separate `levtype=sfc` request.
+
+## Testing
+
+Before a long run, test one day: set `START_DATE` and `END_DATE` to the same
+date (e.g. 20120901) and lower `--time`. A good request should finish in
+minutes, not hours.
