@@ -39,6 +39,8 @@ FA_INITFILE=/scratch/work/noirotl/tmp/restart/surfex/ALEX_ALPX3/CTRL/M01/sfxrest
 
 # raw source restart: the job fixes its encoding, then fills the sparse patches
 FIX_ENCODING=0
+# the cy46 restart stores the TEB garden as SFX.GD_*, PREP v9 reads X001GD_*
+RENAME_GARDEN=1
 
 #=== PGD Input Data
 ECODIR=/scratch/climat/APPS/regional_tools/preprocessing/pgd_data/cy49t1_clim-op1.01

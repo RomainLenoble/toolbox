@@ -117,7 +117,7 @@ naming:
 
   # Prefix of the ERA5 LBC files to merge with the interpolated CAMS files
   # ("{geom}" -> domain.name).
-  era5_prefix: "{geom}_ERA5_CAMS_"
+  era5_prefix: "{geom}ERA5LBC"
 
   # Prefix for the final merged output files ("{geom}" -> domain.name).
   merge_output_prefix: "{geom}_ERA5_CAMS_"
@@ -126,6 +126,9 @@ naming:
 # Runtime / parallelism
 # ---------------------------------------------------------------------------
 runtime:
+  # Number of parallel gl runs for the CAMS -> target grid interpolation.
+  nproc_cams_interp: 12
+
   # Number of worker processes for the hourly time-interpolation step.
   nproc_time_interp: 10
 

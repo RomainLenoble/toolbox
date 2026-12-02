@@ -1,0 +1,1 @@
+rsync -a --partial --info=progress2  -e "ssh -c aes128-gcm@openssh.com -o Compression=no" hpc-login:/ec/res4/hpcperm/fra6549/data/06_Hymex/era5_\*.grib ./
