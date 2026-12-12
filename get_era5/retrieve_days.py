@@ -70,7 +70,11 @@ def main():
     if ROTATION:
         request["rotation"] = ROTATION
 
-    target = os.path.join(outdir, f"era5_{dlist[0]:%Y%m%d}_{dlist[-1]:%Y%m%d}.grib")
+    # Work files live in a sub-folder: the interpolation step processes every
+    # file of OUTDIR starting with "era5_2", so chunk files must not sit there.
+    workdir = os.path.join(outdir, "_work")
+    os.makedirs(workdir, exist_ok=True)
+    target = os.path.join(workdir, f"chunk_{dlist[0]:%Y%m%d}_{dlist[-1]:%Y%m%d}.grib")
     print("Dataset:", DATASET)
     print("Target: ", target)
     print("Request:")
@@ -84,14 +88,17 @@ def main():
         tmp = target + ".tmp"
         if os.path.exists(tmp):
             os.remove(tmp)
-        cdsapi.Client().retrieve(DATASET, request, tmp)
+        # cdsapi retries 500 x 120 s by default when the CDS is unreachable (a
+        # node without internet would hang ~16 h): cap it, override with the env.
+        retry_max = int(os.environ.get("ERA5_CDS_RETRY_MAX", "10"))
+        cdsapi.Client(retry_max=retry_max).retrieve(DATASET, request, tmp)
         os.replace(tmp, target)
     t1 = time.time()
     print(f"[time] retrieval + download: {(t1 - t0) / 60:.1f} min "
           f"({os.path.getsize(target) / 1e9:.2f} GB)")
 
     # --- 2. split by date and time
-    splitdir = os.path.join(outdir, "split_" + dlist[0].strftime("%Y%m%d"))
+    splitdir = os.path.join(workdir, "split_" + dlist[0].strftime("%Y%m%d"))
     shutil.rmtree(splitdir, ignore_errors=True)
     os.makedirs(splitdir)
     subprocess.run(["grib_copy", target, os.path.join(splitdir, "[dataDate]_[dataTime].grib")],
