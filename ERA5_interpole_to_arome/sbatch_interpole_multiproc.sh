@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=era5_interp
 #SBATCH --nodes=1
-#SBATCH --time=02:10:00
+#SBATCH --time=01:10:00
 #SBATCH --cpus-per-task=32
 #SBATCH --cpus-per-task=32
 #SBATCH -p shared
@@ -44,5 +44,5 @@ EXTRA_ARGS=()
 
 python3 "$SCRIPT_DIR/interpole_current_folder_multiproc.py" \
                                     --config "$CONFIG" \
-                                    --nproc "$SLURM_CPUS_PER_TASK" \
+                                    --nproc 10 \
                                     "${EXTRA_ARGS[@]}"
