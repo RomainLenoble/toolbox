@@ -69,7 +69,7 @@ retrieve,
     date=${date},
     time=00/to/23/by/1,
     target="${daily}.tmp",
-    GRID=0.2/0.2
+    GRID=0.28125/0.28125
 EOF
         local rc=$?
         if [[ ${rc} -ne 0 || ! -s ${daily}.tmp ]]; then
