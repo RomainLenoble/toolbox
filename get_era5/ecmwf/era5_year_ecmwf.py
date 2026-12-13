@@ -211,6 +211,23 @@ class Job:
         return 0 if ok else 1
 
 
+def ensure_grib_copy():
+    """grib_copy comes from `module load ecmwf-toolbox` on Atos. A batch job only inherits the
+    submission shell's environment, so load the module here if needed and stop right away (before
+    any 48 h run) when the tool is still missing."""
+    if shutil.which("grib_copy"):
+        return
+    r = subprocess.run(["bash", "-lc", "module load ecmwf-toolbox >/dev/null 2>&1 && env -0"],
+                       capture_output=True, text=True)
+    if r.returncode == 0:
+        for item in r.stdout.split("\0"):
+            k, sep, v = item.partition("=")
+            if sep and k in ("PATH", "LD_LIBRARY_PATH", "ECCODES_DEFINITION_PATH", "ECCODES_SAMPLES_PATH"):
+                os.environ[k] = v
+    if shutil.which("grib_copy") is None:
+        sys.exit("grib_copy not found: run 'module load ecmwf-toolbox' before submitting")
+
+
 def main():
     e = os.environ.get
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -230,8 +247,7 @@ def main():
     s, en = day(a.start), day(a.end)
     if en < s:
         sys.exit("END before START")
-    if shutil.which("grib_copy") is None and e("MODULESHOME"):
-        print("grib_copy not in PATH: run 'module load ecmwf-toolbox' first", file=sys.stderr)
+    ensure_grib_copy()
     sys.exit(Job(a).run(s, en))
 
 
