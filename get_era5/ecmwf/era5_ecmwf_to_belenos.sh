@@ -53,7 +53,8 @@ transfer_month() {   # $1 = YYYYMM ; returns 0 done/skipped, 2 not ready yet, 1 
   [ "$DRY" = 1 ] && return 0
   n=$(dst_sh "ls $ddir/era5_2*.grib 2>/dev/null | wc -l")
   if [ "$n" -ne "$exp" ] ; then echo "[FAIL] $ym: $n files at the destination, $exp expected" ; return 1 ; fi
-  echo "[ok  ] $ym: $n files"
+  dst_sh "touch $ddir/.raw_ready" || return 1      # written LAST: read by ECLIS (get_era5_ahead.sh)
+  echo "[ok  ] $ym: $n files, $ddir/.raw_ready written"
   return 0
 }
 

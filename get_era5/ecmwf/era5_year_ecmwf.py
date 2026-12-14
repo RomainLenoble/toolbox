@@ -175,12 +175,12 @@ class Job:
         last = end + dt.timedelta(1)
         if self.have(last, 0):
             return True
-        tgt = os.path.join(self.work, "last.grib")
+        tgt = os.path.join(self.work, f"last_{last:%Y%m%d}.grib")      # unique: month jobs run concurrently
         if not self.mars_retry(f"{last:%Y%m%d}", "00", tgt, os.path.join(self.logs, f"mars_last_{last:%Y%m%d}.log"),
                                f"boundary {last:%Y%m%d}"):
             print(f"[FAIL] boundary {last:%Y%m%d}", flush=True)
             return False
-        n = self.split(tgt, "last")
+        n = self.split(tgt, f"last_{last:%Y%m%d}")
         os.remove(tgt)
         if n != 1:
             print(f"[FAIL] boundary {last:%Y%m%d}: {n} files", flush=True)
