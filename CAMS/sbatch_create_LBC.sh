@@ -22,10 +22,10 @@ export PYTHONUNBUFFERED=1
 
 # --- run parameters: EDIT per submission ------------------------------------
 TOOLBOX=/home/gmgec/mrgo/lenobler/SAVE/code/toolbox
-ERA5=/scratch/work/lenobler/DATA/LBC/04_ALEX_2020
-CAMS=/scratch/work/lenobler/DATA/CAMS/Alex_2020
+ERA5=/scratch/work/lenobler/DATA/LBC/10_Hymex/new_sync
+CAMS=/scratch/work/lenobler/DATA/CAMS/Hymex
 CONFIG=$TOOLBOX/CAMS/config/ALPX3.yaml
-OUTPUT=/scratch/work/lenobler/DATA/LBC/09_ALEX_wt_aer
+OUTPUT=/scratch/work/lenobler/DATA/LBC/11_Hymex_CAMS
 # -----------------------------------------------------------------------------
 
 python3 $TOOLBOX/CAMS/create_LBC.py \
@@ -34,3 +34,5 @@ python3 $TOOLBOX/CAMS/create_LBC.py \
     --output $OUTPUT \
     --config $CONFIG \
     ${SKIP_EXISTING:+--skip_existing}
+
+

@@ -272,9 +272,9 @@ if [[ $FILL_RESTART -ne 0 ]] ; then
    INIT_SRC=restart_sfx_filled.fa
 fi
 if [[ $RENAME_GARDEN -ne 0 ]] ; then
-   $PYTHON $TOOLBOX_DIR/tool/rename_sfx_garden.py $INIT_SRC restart_sfx_gd.fa || exit 1
+   $PYTHON $TOOLBOX_DIR/tool/rename_sfx_garden.py $INIT_SRC restart_sfx.fa || exit 1
    [[ $INIT_SRC == restart_sfx_fixed.fa || $INIT_SRC == restart_sfx_filled.fa ]] && rm -f $INIT_SRC
-   INIT_SRC=restart_sfx_gd.fa
+   INIT_SRC=restart_sfx.fa
 fi
 ln -s $PGD_SRC restart_sfx_pgd.fa
 ln -s $INIT_SRC restart_sfx.fa

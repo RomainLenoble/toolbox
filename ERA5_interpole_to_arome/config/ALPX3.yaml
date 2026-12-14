@@ -17,10 +17,10 @@ site:
 
 paths:
   # Folder containing the raw input files to interpolate.
-  input_folder: /scratch/work/lenobler/DATA/LBC/00_ERA5/ALEX_2020
+  input_folder: /scratch/work/lenobler/DATA/ERA5/06_Hymex/new_rsync
   # Folder the interpolated output files are written to (created if
   # missing).
-  output_folder: /scratch/work/lenobler/DATA/LBC/06_test
+  output_folder: /scratch/work/lenobler/DATA/LBC/10_Hymex
 
 input_files:
   # Only filenames starting with this prefix are processed.

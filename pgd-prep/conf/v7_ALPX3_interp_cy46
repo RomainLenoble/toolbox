@@ -16,6 +16,9 @@ GRID=NFR2.5
 GRIDl=NFR2.5l60
 
 #=== Output directory: define SAVEDIR if wanted. Default : $workdir. Prefix, completed by each different job, e.g. : $SAVEDIR/pgd-prep/$expname
+# SAVEDIR=/scratch/work/lenobler/DATA/dev/ALPX3_alex_cy46_28_09/
+PGD=/scratch/work/lenobler/DATA/dev/ALPX3_alex_cy46_28_09/PGD.fa
+PREP=/scratch/work/lenobler/DATA/ALPX3/restart/sfx/PREP_20200901/
 SAVEDIR=/scratch/work/lenobler/DATA/dev/ALPX3_alex_cy46_28_09/
 
 #=== Namelists
@@ -30,12 +33,14 @@ NAMSFXpgd=$NAMSFX ; NAMSFXc923=$NAMSFX ; NAMSFXc927=$NAMSFX
 # FA_PGDFILE=$resdir/PGD.AGCM.tl127r.cy49t1_clim1.03.fa
 CLIMDIR=/scratch/work/haradercoustaue/arome/tests/NFR2.5/c923/cy49t1_clim1.04.NFR25.ACPRCM
 
-resdir=/scratch/work/lenobler/DATA/dev/aladin
+# resdir=/scratch/work/lenobler/DATA/dev/aladin
+# resdir=/scratch/work/lenobler/DATA/ALPX3/restart/sfx
 # FA_PGDFILE=$resdir/PGD_fixed.fa
 # FA_INITFILE=$resdir/EUC12-CMIP6-ERA5.rst.sfx.P20200901
 
 FA_PGDFILE=/scratch/climat/CEDRE/data/atm/BCOND/ALPX3CIE/PGD_ALPX3.fa
-FA_INITFILE=/scratch/work/noirotl/tmp/restart/surfex/ALEX_ALPX3/CTRL/M01/sfxrestart20200928.sfx
+FA_INITFILE=/scratch/work/lenobler/DATA/ALPX3/restart/sfx/RESFXALPX3-0.00-cy46-ref201209.sfx
+# FA_INITFILE=/scratch/work/noirotl/tmp/restart/surfex/ALEX_ALPX3/CTRL/M01/sfxrestart20200928.sfx
 
 # raw source restart: the job fixes its encoding, then fills the sparse patches
 FIX_ENCODING=0

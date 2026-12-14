@@ -1,0 +1,2 @@
+### FORMAT: GRIB
+(For a more thorough insight into GRIB files, use 'grib_dump' or (even better) 'grib_dump -O')
