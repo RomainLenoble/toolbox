@@ -18,7 +18,10 @@ Each month folder holds the whole month **plus 00:00 of the first day of the nex
 
 `class=ea, expver=1, stream=oper, type=an, levtype=ml, levelist=1/to/137,
 param=129/130/131/132/133/138/152 (z t u v q vo lnsp), time 00..23 hourly,
-AREA=8.5/-10.3/-8.2/10.5, ROTATION=-43.8/4.8, GRID=0.28125/0.28125`
+AREA=8.8/-10.6/-8.5/10.8, ROTATION=-43.8/4.8, GRID=0.28125/0.28125`
+
+The area is the AROME domain plus **one 0.28125° grid point on every side** (previous `8.5/-10.3/-8.2/10.5`): `gl` with
+ORDER=3 aborts ("points outside your input domain") when the target domain is within one input point of the edge.
 
 ## Why one job per month
 

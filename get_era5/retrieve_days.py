@@ -27,7 +27,7 @@ from datetime import date, timedelta
 import cdsapi
 
 DATASET = "reanalysis-era5-complete"
-AREA = "8.5/-10.3/-8.2/10.5"      # N/W/S/E (in the rotated frame if ROTATION is set)
+AREA = "8.8/-10.6/-8.5/10.8"      # N/W/S/E (in the rotated frame if ROTATION is set)
 GRID = "0.28125/0.28125"          # native ERA5 resolution
 ROTATION = None                   # e.g. "-43.8/4.8"; copy what your retrieve_day.py uses.
                                   # Not sure the CDS honours it: check the output gridType.

@@ -21,7 +21,7 @@ Settings to edit at the top of the script: `START_DATE`, `END_DATE`, `OUTDIR`.
 
 - class=ea, dataset=era5, stream=oper, type=an, levtype=ml, levels 1–137
 - params: `129/130/131/132/133/138/152` (z, t, u, v, q, vo, lnsp)
-- area `8.5/-10.3/-8.2/10.5`, rotation `-43.8/4.8`, grid 0.28125/0.28125 (native ERA5 T639 resolution)
+- area `8.8/-10.6/-8.5/10.8`, rotation `-43.8/4.8`, grid 0.28125/0.28125 (native ERA5 T639 resolution)
 
 ## Known pitfall (fixed)
 

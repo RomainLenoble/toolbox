@@ -238,7 +238,7 @@ def main():
     p.add_argument("--retries", type=int, default=int(e("RETRIES", 2)))
     p.add_argument("--retry-sleep", type=int, default=int(e("RETRY_SLEEP", 120)))
     p.add_argument("--keep-chunk", action="store_true", default=e("KEEP_CHUNK") == "1")
-    p.add_argument("--area", default=e("AREA", "8.5/-10.3/-8.2/10.5"))
+    p.add_argument("--area", default=e("AREA", "8.8/-10.6/-8.5/10.8"))
     p.add_argument("--rotation", default=e("ROTATION", "-43.8/4.8"))
     p.add_argument("--grid", default=e("GRID", "0.28125/0.28125"))
     p.add_argument("--params", default=e("PARAMS", "129/130/131/132/133/138/152"))  # z t u v q vo lnsp
