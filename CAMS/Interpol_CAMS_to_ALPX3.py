@@ -102,6 +102,9 @@ def interpole_file(fic_aer, fic_out, all_particles, list_FA_name=None, config=No
         f.write(namelist_content)
 
     # Run gl
-    cmd = [gl_bin, "-lbc", "ifs", "-n", naminterp_path, fic_aer, "-o", fic_out]
-    print("Running:", " ".join(cmd))
-    subprocess.run(cmd, check=True)
+    # gl opens "climate_aladin" relative to its cwd: run it in work_dir, where the symlink is
+    # (hence absolute paths for everything else).
+    cmd = [gl_bin, "-lbc", "ifs", "-n", os.path.abspath(naminterp_path),
+           os.path.abspath(fic_aer), "-o", os.path.abspath(fic_out)]
+    print("Running (cwd %s):" % work_dir, " ".join(cmd))
+    subprocess.run(cmd, check=True, cwd=work_dir)
