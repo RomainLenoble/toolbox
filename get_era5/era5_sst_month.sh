@@ -1,6 +1,6 @@
 #!/bin/bash
 # Download one month of ERA5 daily-mean SST from the CDS (era5_sst_days.py) into
-#   ${SST_DIR}/YYYY/MM/era5_sst_YYYYMMDD.grib
+#   ${SST_DIR}/YYYY/MM/raw_sst/era5_sst_YYYYMMDD.grib
 # = the layout read by ECLIS (add_daily_sst.py), same YYYY/MM tree as the LBC.
 #
 # RUN IT ON THE LOGIN NODE (tmux / nohup), NOT with sbatch: compute nodes of Belenos have no internet.
@@ -9,7 +9,7 @@
 #
 # The month folder holds the days of the month PLUS the first NEXT_DAYS days of the next month
 # (default 1: the SURFEX daily-SST window covers run days + 1) - those files live in the next month's
-# folder and are checked here too. Marker ${SST_DIR}/YYYY/MM/.sst_ready is written LAST.
+# folder and are checked here too. Marker ${SST_DIR}/YYYY/MM/raw_sst/.sst_ready is written LAST.
 #
 # Environment overrides:
 #   SST_DIR      root of the SST tree   (default: ${SSTROOT:-.})
@@ -40,7 +40,7 @@ if [[ -f ${CONDA_SH} ]]; then
 fi
 command -v grib_copy >/dev/null || { echo "grib_copy (eccodes) not in PATH"; exit 2; }
 
-MARKER=${SST_DIR}/${YEAR}/${MM}/.sst_ready
+MARKER=${SST_DIR}/${YEAR}/${MM}/raw_sst/.sst_ready
 if [[ -e ${MARKER} ]]; then
     echo "[skip] ${YEAR}-${MM}: ${MARKER} exists (remove it to force a re-check)"
     exit 0
@@ -59,7 +59,7 @@ expected=0; found=0
 d=${FIRST}
 while [[ ! ${d} > ${LAST} ]]; do
     expected=$((expected + 1))
-    f=${SST_DIR}/$(date -d "${d}" +%Y/%m)/era5_sst_$(date -d "${d}" +%Y%m%d).grib
+    f=${SST_DIR}/$(date -d "${d}" +%Y/%m)/raw_sst/era5_sst_$(date -d "${d}" +%Y%m%d).grib
     [[ -s ${f} ]] && found=$((found + 1))
     d=$(date -d "${d} +1 day" +%Y-%m-%d)
 done

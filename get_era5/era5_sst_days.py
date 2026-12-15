@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ERA5 daily-mean SST from the CDS, one GRIB file per day in the ECLIS layout:
 
-    SST_DIR/YYYY/MM/era5_sst_YYYYMMDD.grib        (1 message: daily mean of sea_surface_temperature, K)
+    SST_DIR/YYYY/MM/raw_sst/era5_sst_YYYYMMDD.grib        (1 message: daily mean of sea_surface_temperature, K)
 
 Uses the precomputed CDS product `derived-era5-single-levels-daily-statistics`
 (daily_mean, UTC), so there is no hourly download and no `cdo daymean`.
@@ -43,7 +43,7 @@ def parse_day(s):
 
 
 def day_path(sst_dir, d):
-    return os.path.join(sst_dir, f"{d:%Y}", f"{d:%m}", f"era5_sst_{d:%Y%m%d}.grib")
+    return os.path.join(sst_dir, f"{d:%Y}", f"{d:%m}", "raw_sst", f"era5_sst_{d:%Y%m%d}.grib")
 
 
 def have(path):
