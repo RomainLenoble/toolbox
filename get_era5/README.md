@@ -42,3 +42,20 @@ them in a separate `levtype=sfc` request.
 Before a long run, test one day: set `START_DATE` and `END_DATE` to the same
 date (e.g. 20120901) and lower `--time`. A good request should finish in
 minutes, not hours.
+
+## Daily SST from the CDS (`era5_sst_month.sh`, `era5_sst_days.py`)
+
+Daily-mean ERA5 SST (`derived-era5-single-levels-daily-statistics`), one GRIB file per day in the
+same YYYY/MM tree as the LBC: `SST_DIR/YYYY/MM/era5_sst_YYYYMMDD.grib` (1 message, K).
+
+```bash
+nohup ./era5_sst_month.sh 2012 9 > sst_2012_09.log 2>&1 &        # login node (internet), SST_DIR=${SSTROOT:-.}
+./era5_sst_days.py 20200928 20201005 /path/SST_DIR               # any date range
+```
+
+- Resumable: days already present are skipped; `.sst_ready` is written last in the month folder.
+  The month job also fetches the first day of the next month (daily-SST window = run days + 1).
+- Default area `56/-14/36/24` (bounding box of the rotated ALPX3 domain), grid 0.28125; override with
+  `--area/--grid/--rotation` or `ERA5_SST_AREA/GRID/ROTATION`. Land is masked (filled later by `add_daily_sst.py`).
+- Needs a credential for https://cds.climate.copernicus.eu (not the ADS one) and the dataset licence accepted.
+- NB: `eclis/toolbox/add_daily_sst.py` currently expects 24 hourly messages per file; it must accept 1 message.
