@@ -66,7 +66,8 @@ if __name__ == "__main__":
         default=None,
         help="Overrides paths.output_folder from --config",
     )
-    parser.add_argument("--nproc", type=int, default=os.cpu_count())
+    parser.add_argument("--nproc", type=int, default=None,
+                        help="parallel gl runs (default: runtime.nproc of the config, else all CPUs)")
     parser.add_argument(
         "--config",
         type=str,
@@ -83,4 +84,6 @@ if __name__ == "__main__":
 
     os.makedirs(output_folder, exist_ok=True)
 
-    interpole_folder(input_folder, output_folder, args.nproc, config)
+    nproc = args.nproc or config.get("runtime", {}).get("nproc") or os.cpu_count()
+    print(f"nproc = {nproc}", flush=True)
+    interpole_folder(input_folder, output_folder, nproc, config)

@@ -3,7 +3,6 @@
 #SBATCH --nodes=1
 #SBATCH --time=01:10:00
 #SBATCH --cpus-per-task=32
-#SBATCH --cpus-per-task=32
 #SBATCH -p shared
 
 # This assumes the GL toolbox is installed at /home/gmgec/mrgo/lenobler/SAVE/code/GL in your own
@@ -41,8 +40,9 @@ CONFIG=${LBC_CONFIG:-$SCRIPT_DIR/config/NFR25.yaml}
 EXTRA_ARGS=()
 [[ -n ${LBC_INPUT_DIR:-} ]]  && EXTRA_ARGS+=(--input_folder  "$LBC_INPUT_DIR")
 [[ -n ${LBC_OUTPUT_DIR:-} ]] && EXTRA_ARGS+=(--output_folder "$LBC_OUTPUT_DIR")
+# Number of parallel gl runs: runtime.nproc of the config, unless LBC_NPROC is set.
+[[ -n ${LBC_NPROC:-} ]] && EXTRA_ARGS+=(--nproc "$LBC_NPROC")
 
 python3 "$SCRIPT_DIR/interpole_current_folder_multiproc.py" \
                                     --config "$CONFIG" \
-                                    --nproc 10 \
                                     "${EXTRA_ARGS[@]}"

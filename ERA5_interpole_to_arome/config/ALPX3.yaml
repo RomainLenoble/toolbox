@@ -49,7 +49,7 @@ domain:
 
 vertical_levels:
   nlev: 60
-  order: 3
+  order: 1
   ne2ealg: 2
 
   # Half-level A/B coefficients, nlev + 1 values each.
@@ -185,3 +185,9 @@ namelist:
   lqgp: true
   latmkey_only: false
   lskip_surface: true
+
+runtime:
+  # Parallel gl runs for the ERA5 -> domain interpolation; depends on the domain size
+  # (memory per gl run). Keep <= --cpus-per-task of sbatch_interpole_multiproc.sh.
+  # Override for one run with the env variable LBC_NPROC.
+  nproc: 10

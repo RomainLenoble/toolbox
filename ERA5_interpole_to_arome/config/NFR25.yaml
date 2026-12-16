@@ -36,11 +36,11 @@ input_files:
 domain:
   # Geometry name, used to build the climate file path and the default
   # output filename prefix.
-  name: NFR3
+  name: NFR25
 
   # Path to the target climate/constant file. "{name}" is substituted with
   # domain.name above.
-  climate_file: /scratch/work/lenobler/DATA/clim/NFR25/Const.Clim.01
+  climate_file: /home/gmgec/mrgo/haradercoustaue/AROME49/NFR2.5/clim/clim_arpege.NFR2.5r.m01
 
   # Output filename pattern. "{name}" -> domain name, "{date}" -> the
   # file's datetime formatted as %Y%m%d.%H00 (matches the input filename's
@@ -185,3 +185,9 @@ namelist:
   lqgp: true
   latmkey_only: false
   lskip_surface: true
+
+runtime:
+  # Parallel gl runs for the ERA5 -> domain interpolation; depends on the domain size
+  # (memory per gl run). Keep <= --cpus-per-task of sbatch_interpole_multiproc.sh.
+  # Override for one run with the env variable LBC_NPROC.
+  nproc: 32  # one per CPU of the sbatch script; memory use not tested
