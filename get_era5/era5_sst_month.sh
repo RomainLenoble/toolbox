@@ -1,5 +1,5 @@
 #!/bin/bash
-# Download one month of ERA5 daily-mean SST from the CDS (era5_sst_days.py) into
+# Download one month of ERA5 hourly SST (24 fields per day) from the CDS (era5_sst_days.py) into
 #   ${SST_DIR}/YYYY/MM/raw_sst/era5_sst_YYYYMMDD.grib
 # = the layout read by ECLIS (add_daily_sst.py), same YYYY/MM tree as the LBC.
 #

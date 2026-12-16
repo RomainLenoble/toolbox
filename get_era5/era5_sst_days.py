@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""ERA5 daily-mean SST from the CDS, one GRIB file per day in the ECLIS layout:
+"""ERA5 hourly SST from the CDS, one GRIB file per day in the ECLIS layout:
 
-    SST_DIR/YYYY/MM/raw_sst/era5_sst_YYYYMMDD.grib        (1 message: daily mean of sea_surface_temperature, K)
+    SST_DIR/YYYY/MM/raw_sst/era5_sst_YYYYMMDD.grib        (24 messages: sea_surface_temperature, K, 00..23 UTC)
 
-Uses the precomputed CDS product `derived-era5-single-levels-daily-statistics`
-(daily_mean, UTC), so there is no hourly download and no `cdo daymean`.
-One request per calendar month of the requested range; days already present
-(non-empty file) are skipped, so re-running only retries what is missing.
+Product `reanalysis-era5-single-levels` in GRIB. The daily mean is computed afterwards by
+add_daily_sst.py (ECLIS), which needs exactly these 24 hourly fields.
+(`derived-era5-single-levels-daily-statistics` is not used: it returned a non-GRIB file that
+grib_copy could not read, and it was slow.)
+One request per calendar month of the requested range; days already present with 24 messages are
+skipped, so re-running only retries what is missing.
 
 Usage:
     era5_sst_days.py START END SST_DIR            START/END = YYYYMMDD or YYYY-MM-DD, END included
@@ -35,7 +37,7 @@ import tempfile
 
 import cdsapi
 
-DATASET = "derived-era5-single-levels-daily-statistics"
+DATASET = "reanalysis-era5-single-levels"
 
 
 def parse_day(s):
@@ -46,8 +48,16 @@ def day_path(sst_dir, d):
     return os.path.join(sst_dir, f"{d:%Y}", f"{d:%m}", "raw_sst", f"era5_sst_{d:%Y%m%d}.grib")
 
 
+def count(path):
+    """Number of GRIB messages in a file (0 if missing, empty or unreadable)."""
+    if not (os.path.isfile(path) and os.path.getsize(path) > 0):
+        return 0
+    r = subprocess.run(["grib_count", path], capture_output=True, text=True)
+    return int(r.stdout.split()[0]) if r.returncode == 0 else 0
+
+
 def have(path):
-    return os.path.isfile(path) and os.path.getsize(path) > 0
+    return count(path) == 24
 
 
 def months(days):
@@ -65,9 +75,7 @@ def retrieve_month(client, args, ym, todo):
         "year": f"{ym[0]}",
         "month": f"{ym[1]:02d}",
         "day": [f"{d.day:02d}" for d in todo],
-        "daily_statistic": "daily_mean",
-        "time_zone": "utc+00:00",
-        "frequency": "1_hourly",
+        "time": [f"{h:02d}:00" for h in range(24)],
         "area": [float(x) for x in args.area.split("/")],
         "grid": [float(x) for x in args.grid.split("/")],
         "data_format": "grib",
@@ -84,9 +92,9 @@ def retrieve_month(client, args, ym, todo):
         for d in todo:
             part = os.path.join(tmpdir, f"{d:%Y%m%d}.grib")
             subprocess.run(["grib_copy", "-w", f"dataDate={d:%Y%m%d}", big, part], check=True)
-            n = int(subprocess.check_output(["grib_count", part]).split()[0]) if have(part) else 0
-            if n != 1:
-                raise RuntimeError(f"{d}: {n} message(s) for this date in the CDS answer (expected 1)")
+            n = count(part)
+            if n != 24:
+                raise RuntimeError(f"{d}: {n} message(s) for this date in the CDS answer (expected 24)")
             dest = day_path(args.sst_dir, d)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             os.replace(part, dest)
