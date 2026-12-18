@@ -22,7 +22,9 @@ import sys
 import cdsapi
 
 DATASET = "cams-global-reanalysis-eac4"
-AREA = [55, -12.5, 36.5, 22]  # [North, West, South, East]
+# Must cover the target domain including its extension zone (ALPX3 needs
+# about -12.3..22 E / 37.4..54.2 N), with margin on the west edge.
+AREA = [56, -13.5, 35, 24]  # [North, West, South, East]
 TIMES = [f"{h:02d}:00" for h in range(0, 24, 3)]
 
 AEROSOL_VARIABLES = [
